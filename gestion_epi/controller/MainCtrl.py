@@ -7,6 +7,7 @@ import sys
 #from view.MainView import MainView
 from view.ManufacturerView import ManufacturerView
 from controller.ManufacturerCtrl import ManufacturerCtrl
+from controller.TypeCtrl import TypeCtrl
 
 
 class MainCtrl():
@@ -30,6 +31,15 @@ class MainCtrl():
         man_ctrl = ManufacturerCtrl()
         list = man_ctrl.getManufacturersList()
         self.__manView = ManufacturerView(man_ctrl, list)
+        
+        
+    def typeUI(self):
+        '''!
+        Affiche la fenêtre de gestion des types de matériel
+        @see controller.TypeCtrl
+        '''
+        self.__typeCtrl = TypeCtrl()
+        self.__typeCtrl.showUI()
         
         
     def quit(self):
