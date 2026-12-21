@@ -7,6 +7,8 @@ import sys
 #from view.MainView import MainView
 from view.ManufacturerView import ManufacturerView
 from controller.ManufacturerCtrl import ManufacturerCtrl
+from view.ControlView import ControlView
+from controller.ControlCtrl import ControlCtrl
 
 
 class MainCtrl():
@@ -30,6 +32,17 @@ class MainCtrl():
         man_ctrl = ManufacturerCtrl()
         list = man_ctrl.getManufacturersList()
         self.__manView = ManufacturerView(man_ctrl, list)
+    
+    
+    def controlUI(self):
+        '''!
+        Affiche la vue de gestion des contrôles périodiques
+        @see view.ControlView
+        '''
+        ctrl_ctrl = ControlCtrl()
+        list_ctrl = ctrl_ctrl.getControlsList()
+        self.__ctrlView = ControlView(ctrl_ctrl, list_ctrl)
+        ctrl_ctrl.setListView(self.__ctrlView)
         
         
     def quit(self):
