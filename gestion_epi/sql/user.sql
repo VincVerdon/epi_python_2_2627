@@ -1,0 +1,8 @@
+CREATE TABLE user (
+	id int PRIMARY KEY AUTO_INCREMENT,
+	first_name VARCHAR(40) NOT NULL,
+	last_name VARCHAR(40) NOT NULL,
+	login VARCHAR(40) NOT NULL UNIQUE,
+	password VARCHAR(255) NOT NULL,
+	role VARCHAR(20) NOT NULL DEFAULT 'Utilisateur'
+);

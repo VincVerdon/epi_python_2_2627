@@ -5,6 +5,7 @@ from PyQt5.QtGui import QColor, QPainter, QPixmap
 from PyQt5.QtWidgets import (QApplication, QFrame, QGraphicsDropShadowEffect,
                              QHBoxLayout, QLabel, QLineEdit, QPushButton,
                              QVBoxLayout, QWidget)
+from controller.AccountCreationCtrl import AccountCreationController
 
 
 class CreationPage(QWidget):
@@ -67,6 +68,7 @@ class CreationPage(QWidget):
             QPushButton#backBtn { background: transparent; border: none; color: #0F2F5E;
                                   font-size: 15px; text-decoration: underline; }
         """)
+        self.ctrl = AccountCreationController(self)
 
     def champ(self, lay, texte, placeholder):
         label = QLabel(texte)

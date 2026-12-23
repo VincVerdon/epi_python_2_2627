@@ -1,5 +1,8 @@
 import sys
-
+import os
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from controller.AccountConnextionCtrl import AccountConnectionController
+from view.AccountCreationView import CreationPage
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QColor, QPainter, QPixmap
 from PyQt5.QtWidgets import (QApplication, QFrame, QGraphicsDropShadowEffect,
@@ -76,9 +79,9 @@ class LoginPage(QWidget):
         QPainter(self).drawPixmap((self.width() - img.width()) // 2,
                                   (self.height() - img.height()) // 2, img)
 
-
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     page = LoginPage()
+    controller = AccountConnectionController(page)
     page.show()
     sys.exit(app.exec_())
