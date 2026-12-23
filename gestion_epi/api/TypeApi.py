@@ -1,6 +1,6 @@
 '''!
 @author: Samson HOUNDEGLA
-@version: 20261216
+@version: 20261223
 '''
 
 import json
@@ -70,6 +70,8 @@ class TypeApi(Api):
     def __toJson(self, t:Type) -> str:
         '''!
         Construit le corps JSON envoyé à l'API
+        @param t: le type à envoyer
+        @return: le texte JSON, par exemple {"name": "rope"}
         @note: json.dumps échappe guillemets et accents (sortie ASCII)
         '''
         return json.dumps({"name": t.getName()})

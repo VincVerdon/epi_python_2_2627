@@ -1,6 +1,6 @@
 '''!
 @author: Samson HOUNDEGLA
-@version: 20261216
+@version: 20261223
 '''
 
 class Type():
@@ -22,6 +22,7 @@ class Type():
     def __str__(self) -> str:
         '''!
         Représentation texte d'un type
+        @return: texte de la forme "id = 1 ; name = rope"
         '''
         return "id = " + str(self.__id) + " ; name = " + str(self.__name)
     

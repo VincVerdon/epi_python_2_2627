@@ -1,6 +1,6 @@
 '''!
 @author: Samson HOUNDEGLA
-@version: 20261216
+@version: 20261223
 '''
 
 import requests
@@ -141,6 +141,8 @@ class TypeCtrl():
     def __nameIsValid(self, t:Type) -> bool:
         '''!
         Contrôle que le nom saisi n'est pas vide
+        @param t: le type saisi dans le formulaire
+        @return: True si le nom est valide, sinon False (un message est affiché)
         '''
         if t.getName() == "":
             QMessageBox.warning(self.__form, "Saisie incomplète", "Le nom du type est obligatoire.")
@@ -151,6 +153,8 @@ class TypeCtrl():
     def __call(self, action, *args):
         '''!
         Appelle l'API en affichant un message si elle est injoignable
+        @param action: la méthode de TypeApi à appeler
+        @param args: les arguments de cette méthode
         @return: résultat de l'appel, ou None en cas d'erreur de connexion
         '''
         try:

@@ -1,6 +1,6 @@
 '''!
 @author: Samson HOUNDEGLA
-@version: 20261218
+@version: 20261223
 '''
 
 from PyQt5.QtWidgets import QPushButton, QGridLayout, QWidget,\

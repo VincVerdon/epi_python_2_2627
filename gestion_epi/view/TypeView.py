@@ -1,6 +1,6 @@
 '''!
 @author: Samson HOUNDEGLA
-@version: 20261218
+@version: 20261223
 '''
 
 from PyQt5.QtWidgets import QMainWindow, QToolBar, QTableWidget, QTableWidgetItem, QAbstractItemView,\
@@ -84,6 +84,7 @@ class TypeView(QMainWindow):
     def addRow(self, t:Type):
         '''!
         Ajout d'une ligne dans la liste des types à afficher
+        @param t: le type à ajouter
         '''
         row = self.__grid.rowCount()
         self.__grid.setRowCount(row + 1)
@@ -94,6 +95,7 @@ class TypeView(QMainWindow):
     def displayList(self, typesList:list):
         '''!
         Affiche la liste des types à l'écran (remplace le contenu précédent)
+        @param typesList: la liste des objets Type à afficher
         '''
         self.__types = list(typesList)
         self.__grid.setRowCount(0)
@@ -117,6 +119,7 @@ class TypeView(QMainWindow):
     def __filter(self, text:str):
         '''!
         Masque les lignes dont le numéro ou le nom ne contient pas le texte recherché
+        @param text: le texte saisi dans le champ de recherche
         '''
         text = text.strip().lower()
         for row in range(self.__grid.rowCount()):

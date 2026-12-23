@@ -2,7 +2,7 @@
 Thème graphique commun à toutes les fenêtres de l'application de bureau
 Reprend la charte des maquettes (bleu marine, fond clair, boutons arrondis)
 @author: Samson HOUNDEGLA
-@version: 20261218
+@version: 20261223
 '''
 
 from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame, QMainWindow
