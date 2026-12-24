@@ -6,9 +6,9 @@ def VerificationAccount(login, mot_de_passe):
                                 password="epi_mdp", database="epi")
     curseur = connexion.cursor()
     curseur.execute(
-        "SELECT * FROM user WHERE login = %s AND BINARY password = %s",
+        "SELECT role FROM user WHERE login = %s AND BINARY password = %s",
         (login, mot_de_passe),
     )
     utilisateur = curseur.fetchone()
     connexion.close()
-    return utilisateur is not None
+    return utilisateur[0] if utilisateur else None

@@ -7,6 +7,7 @@ from PyQt5.QtWidgets import (QApplication, QFrame, QHBoxLayout, QHeaderView,
                              QTableWidgetItem, QVBoxLayout, QWidget)
 
 from view.AccountCreationView import CreationPage
+from controller.AccountManagementCtrl import AccountManagementController
 
 
 class GestionComptesPage(QWidget):
@@ -109,6 +110,7 @@ class GestionComptesPage(QWidget):
                                                        background: white; color: #5B6678; font-weight: bold; }
             QPushButton#pageActive { background: #0F2F5E; color: white; border: none; }
         """)
+        self.ctrl = AccountManagementController(self)
 
     def ouvrir_creation(self):
         self.creation.setGeometry(self.geometry())

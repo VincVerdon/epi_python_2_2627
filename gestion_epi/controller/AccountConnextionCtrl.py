@@ -18,10 +18,14 @@ class AccountConnectionController:
         login = self.view.login_input.text()
         mot_de_passe = self.view.password_input.text()
 
-        if VerificationAccount(login, mot_de_passe):
+        role = VerificationAccount(login, mot_de_passe)
+
+        if role == "Administrateur":
             self.gestion = GestionComptesPage()
             self.gestion.show()
             self.view.close()
+        elif role:
+            QMessageBox.warning(self.view, "Connexion", "Page réservée aux administrateurs.")
         else:
             QMessageBox.warning(self.view, "Connexion", "Identifiant ou mot de passe incorrect.")
     

@@ -4,7 +4,6 @@
 '''
 
 from api.Api import Api
-from model.Manufacturer import Manufacturer
 
 
 class ManufacturerApi(Api):
