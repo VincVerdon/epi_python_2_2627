@@ -1,6 +1,6 @@
 '''!
 @author: R. F. Ndanteng Mbakeu
-@version: 20261125
+@version: 20261226
 '''
 
 import json
@@ -12,7 +12,7 @@ class ControlApi(Api):
     '''!
     Classe donnant accès à l'API REST distante
     pour la gestion des contrôles périodiques (route "controls")
-    @note La ressource est identifiée par la clé "idMateriel-idControleur-AAAA-MM-JJ"
+    @note La ressource est identifiée par la clé "idControleur-idMateriel-AAAA-MM-JJ"
     @see model.Control.getKey
     '''
 
@@ -41,7 +41,7 @@ class ControlApi(Api):
     def read(self, key:str):
         '''!
         Récupère un contrôle à partir de sa clé
-        @param key clé "idMateriel-idControleur-AAAA-MM-JJ"
+        @param key clé "idControleur-idMateriel-AAAA-MM-JJ"
         @return objet Control ou None si introuvable
         '''
         res = self._get(ControlApi.ROUTE + "/" + key)
@@ -73,12 +73,12 @@ class ControlApi(Api):
         @param control contrôle modifié ; sa clé désigne l'enregistrement à modifier
         @return True si l'API a accepté la requête, None sinon
         '''
-        return self._put(ControlApi.ROUTE, json.dumps(control.toDict()), control.getKey())
+        return self._put(ControlApi.ROUTE, json.dumps(control.toUpdateDict()), control.getKey())
 
     def delete(self, key:str):
         '''!
         Suppression d'un contrôle
-        @param key clé "idMateriel-idControleur-AAAA-MM-JJ"
+        @param key clé "idControleur-idMateriel-AAAA-MM-JJ"
         @return True si l'API a accepté la requête, None sinon
         '''
         return self._del(ControlApi.ROUTE, key)

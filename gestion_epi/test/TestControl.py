@@ -56,9 +56,9 @@ class TestControl(unittest.TestCase):
 
     def testGetKey(self):
         '''!
-        La clé combine matériel, contrôleur et date
+        La clé combine contrôleur, matériel et date, dans l'ordre attendu par l'API
         '''
-        self.assertEqual(self.control.getKey(), "4-2-2024-05-15")
+        self.assertEqual(self.control.getKey(), "2-4-2024-05-15")
 
     def testGetKeyIncomplete(self):
         '''!
@@ -71,7 +71,7 @@ class TestControl(unittest.TestCase):
         '''!
         parseKey est l'inverse de getKey
         '''
-        self.assertEqual(Control.parseKey(self.control.getKey()), (4, 2, date(2024, 5, 15)))
+        self.assertEqual(Control.parseKey(self.control.getKey()), (2, 4, date(2024, 5, 15)))
         with self.assertRaises(ValueError):
             Control.parseKey("mauvaise")
 
@@ -83,7 +83,7 @@ class TestControl(unittest.TestCase):
         other = Control(4, 2, date(2024, 5, 16))
         self.assertEqual(self.control, same)
         self.assertNotEqual(self.control, other)
-        self.assertNotEqual(self.control, "4-2-2024-05-15")
+        self.assertNotEqual(self.control, "2-4-2024-05-15")
 
     def testNextControlDate(self):
         '''!
@@ -123,8 +123,8 @@ class TestControl(unittest.TestCase):
         Conversion au format JSON de l'API (nommage snake_case)
         '''
         self.assertEqual(self.control.toDict(), {
-            "material_id": 4,
-            "user_id": 2,
+            "id_user": 2,
+            "id_material": 4,
             "date": "2024-05-15",
             "report": "RAS",
             "is_exceptional": False
@@ -134,10 +134,10 @@ class TestControl(unittest.TestCase):
         '''!
         Construction depuis le JSON renvoyé par l'API PHP (valeurs en chaînes, booléen en "0"/"1")
         '''
-        data = {"material_id": "4", "user_id": "2", "date": "2024-05-15 00:00:00",
+        data = {"id_user": "2", "id_material": "4", "date": "2024-05-15 00:00:00",
                 "report": None, "is_exceptional": "1"}
         control = Control.fromDict(data)
-        self.assertEqual(control.getKey(), "4-2-2024-05-15")
+        self.assertEqual(control.getKey(), "2-4-2024-05-15")
         self.assertEqual(control.getReport(), "")
         self.assertTrue(control.getIsExceptional())
 
@@ -188,6 +188,24 @@ class TestControl(unittest.TestCase):
         ref = date(2025, 6, 1)
         self.assertTrue(self.control.matchesFilter(4, Control.STATUS_LATE, date(2024, 1, 1), date(2024, 12, 31), today=ref))
         self.assertFalse(self.control.matchesFilter(4, Control.STATUS_LATE, date(2025, 1, 1), today=ref))
+
+    def testFromDictBoolean(self):
+        '''!
+        is_exceptional accepté sous forme de vrai booléen JSON (format de l'API)
+        '''
+        data = {"id_user": 1, "id_material": 10, "date": "2026-12-18",
+                "report": "Material in good condition", "is_exceptional": False}
+        control = Control.fromDict(data)
+        self.assertEqual(control.getKey(), "1-10-2026-12-18")
+        self.assertFalse(control.getIsExceptional())
+        data["is_exceptional"] = True
+        self.assertTrue(Control.fromDict(data).getIsExceptional())
+
+    def testToUpdateDict(self):
+        '''!
+        La requête PUT ne contient que les deux attributs modifiables
+        '''
+        self.assertEqual(self.control.toUpdateDict(), {"report": "RAS", "is_exceptional": False})
 
 if __name__ == "__main__":
     unittest.main()

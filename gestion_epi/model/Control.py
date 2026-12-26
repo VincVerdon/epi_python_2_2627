@@ -10,7 +10,7 @@ from datetime import date, timedelta
 class Control():
     '''!
     Classe métier représentant un contrôle périodique (control) d'un matériel EPI.
-    Un contrôle est identifié par le triplet (id du matériel, id du contrôleur, date).
+    Un contrôle est identifié par le triplet (id du contrôleur, id du matériel, date).
     '''
 
     ## Périodicité par défaut des contrôles, en mois
@@ -89,19 +89,19 @@ class Control():
     def getKey(self) -> str:
         '''!
         Construit la clé utilisée par l'API REST pour identifier le contrôle
-        @return chaîne "idMateriel-idControleur-AAAA-MM-JJ"
+        @return chaîne "idControleur-idMateriel-AAAA-MM-JJ"
         @exception ValueError si un élément de la clé est manquant
         '''
         if self.__materialId is None or self.__userId is None or self.__date is None:
             raise ValueError("Clé du contrôle incomplète")
-        return str(self.__materialId) + "-" + str(self.__userId) + "-" + self.__date.isoformat()
+        return str(self.__userId) + "-" + str(self.__materialId) + "-" + self.__date.isoformat()
 
     @staticmethod
     def parseKey(key:str) -> tuple:
         '''!
         Décompose une clé construite par getKey()
-        @param key chaîne "idMateriel-idControleur-AAAA-MM-JJ"
-        @return tuple (id matériel, id contrôleur, date)
+        @param key chaîne "idControleur-idMateriel-AAAA-MM-JJ"
+        @return tuple (id contrôleur, id matériel, date)
         @exception ValueError si la clé est mal formée
         '''
         parts = key.split("-", 2)
@@ -167,12 +167,23 @@ class Control():
     def toDict(self) -> dict:
         '''!
         Convertit le contrôle en dictionnaire au format JSON de l'API
-        @return dictionnaire avec les clés material_id, user_id, date, report, is_exceptional
+        @return dictionnaire avec les clés id_user, id_material, date, report, is_exceptional
         '''
         return {
-            "material_id": self.__materialId,
-            "user_id": self.__userId,
+            "id_user": self.__userId,
+            "id_material": self.__materialId,
             "date": self.__date.isoformat() if self.__date is not None else None,
+            "report": self.__report,
+            "is_exceptional": self.__isExceptional
+        }
+
+    def toUpdateDict(self) -> dict:
+        '''!
+        Convertit les seuls attributs modifiables au format JSON attendu par la requête PUT de l'API
+        @return dictionnaire avec les clés report et is_exceptional
+        @note La clé (contrôleur, matériel, date) n'est pas modifiable
+        '''
+        return {
             "report": self.__report,
             "is_exceptional": self.__isExceptional
         }
@@ -181,7 +192,7 @@ class Control():
     def fromDict(data:dict):
         '''!
         Construit un contrôle à partir d'un dictionnaire issu du JSON de l'API
-        @param data dictionnaire avec les clés material_id, user_id, date, report, is_exceptional
+        @param data dictionnaire avec les clés id_user, id_material, date, report, is_exceptional
         @return objet Control
         '''
         control_date = data.get("date")
@@ -190,8 +201,8 @@ class Control():
         else:
             control_date = None
         return Control(
-            int(data["material_id"]) if data.get("material_id") is not None else None,
-            int(data["user_id"]) if data.get("user_id") is not None else None,
+            int(data["id_material"]) if data.get("id_material") is not None else None,
+            int(data["id_user"]) if data.get("id_user") is not None else None,
             control_date,
             data.get("report") or "",
             str(data.get("is_exceptional")) in ("1", "True", "true")
