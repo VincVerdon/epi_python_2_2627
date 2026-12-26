@@ -1,6 +1,6 @@
 '''!
 @author: R. F. Ndanteng Mbakeu
-@version: 20261125
+@version: 20261226
 '''
 
 from api.ControlApi import ControlApi
@@ -63,11 +63,20 @@ class ControlCtrl():
         else:
             self.__controlForm.showError("Le contrôle n'a pas pu être enregistré.")
 
-    def updateControlUI(self):
+    def showControlUI(self, control):
         '''!
-        Affichage de la fenêtre de modification du contrôle sélectionné
+        Affichage du détail d'un contrôle
+        @param control contrôle à afficher
         '''
-        control = self.__listView.getSelectedControl()
+        self.__listView.showDetail(control)
+
+    def updateControlUI(self, control=None):
+        '''!
+        Affichage de la fenêtre de modification d'un contrôle
+        @param control contrôle à modifier (contrôle sélectionné dans la liste si None)
+        '''
+        if control is None:
+            control = self.__listView.getSelectedControl()
         if control is None:
             self.__listView.showError("Sélectionnez d'abord un contrôle dans la liste.")
             return
@@ -93,11 +102,13 @@ class ControlCtrl():
         '''
         self.__controlForm.destroy()
 
-    def deleteControlUI(self):
+    def deleteControlUI(self, control=None):
         '''!
-        Suppression du contrôle sélectionné, après confirmation
+        Suppression d'un contrôle, après confirmation
+        @param control contrôle à supprimer (contrôle sélectionné dans la liste si None)
         '''
-        control = self.__listView.getSelectedControl()
+        if control is None:
+            control = self.__listView.getSelectedControl()
         if control is None:
             self.__listView.showError("Sélectionnez d'abord un contrôle dans la liste.")
             return

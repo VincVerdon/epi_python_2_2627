@@ -1,6 +1,6 @@
 '''!
-@author: V. Verdon
-@version: 20231125
+@author: V. Verdon, R. F. Ndanteng Mbakeu
+@version: 20261226
 '''
 
 import sys
@@ -26,23 +26,27 @@ class MainCtrl():
     
     def manufacturerUI(self):
         '''!
-        Affiche la vue de gestion des manufacturers
+        Crée la vue de gestion des manufacturers
+        @return vue ManufacturerView, à afficher dans la fenêtre principale
         @see view.ManufacturerView
         '''
         man_ctrl = ManufacturerCtrl()
         list = man_ctrl.getManufacturersList()
         self.__manView = ManufacturerView(man_ctrl, list)
+        return self.__manView
     
     
     def controlUI(self):
         '''!
-        Affiche la vue de gestion des contrôles périodiques
+        Crée la vue de gestion des contrôles périodiques
+        @return vue ControlView, à afficher dans la fenêtre principale
         @see view.ControlView
         '''
         ctrl_ctrl = ControlCtrl()
         list_ctrl = ctrl_ctrl.getControlsList()
         self.__ctrlView = ControlView(ctrl_ctrl, list_ctrl)
         ctrl_ctrl.setListView(self.__ctrlView)
+        return self.__ctrlView
         
         
     def quit(self):

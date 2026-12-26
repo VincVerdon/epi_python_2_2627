@@ -1,6 +1,6 @@
 '''!
 @author: R. F. Ndanteng Mbakeu
-@version: 20261125
+@version: 20261226
 '''
 
 import calendar
@@ -141,6 +141,28 @@ class Control():
         if next_date - today <= timedelta(days=Control.SOON_DELAY):
             return Control.STATUS_SOON
         return Control.STATUS_OK
+
+    def matchesFilter(self, material_id:int=None, status:str=None, start_date:date=None,
+                      end_date:date=None, periodicity:int=DEFAULT_PERIODICITY, today:date=None) -> bool:
+        '''!
+        Indique si le contrôle correspond aux critères de filtrage
+        @param material_id id du matériel recherché (None : tous)
+        @param status statut recherché (None : tous)
+        @param start_date date de contrôle minimale incluse (None : pas de borne)
+        @param end_date date de contrôle maximale incluse (None : pas de borne)
+        @param periodicity périodicité des contrôles en mois
+        @param today date de référence pour le statut (date du jour si None)
+        @return True si tous les critères renseignés sont respectés
+        '''
+        if material_id is not None and self.__materialId != material_id:
+            return False
+        if status is not None and self.getStatus(periodicity, today) != status:
+            return False
+        if start_date is not None and self.__date < start_date:
+            return False
+        if end_date is not None and self.__date > end_date:
+            return False
+        return True
 
     def toDict(self) -> dict:
         '''!
