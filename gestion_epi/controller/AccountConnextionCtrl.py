@@ -1,38 +1,61 @@
+'''!
+@file AccountConnextionCtrl.py
+@brief Contrôleur de la page de connexion.
+'''
+
 from PyQt5.QtWidgets import QLineEdit, QMessageBox
 
-from model.AccountConnectionModel import VerificationAccount
-from view.AccountManagementView import GestionComptesPage
+from api.UserApi import UserApi
+from controller.AccountManagementCtrl import AccountManagementController
 from view.AccountCreationView import CreationPage
+from view.AccountManagementView import AccountManagementPage
 
 
 class AccountConnectionController:
+    '''!
+    @brief Gère la connexion et l'accès à l'inscription.
+    '''
+
     def __init__(self, view):
+        '''!
+        @brief Constructeur.
+        @param view Page de connexion.
+        '''
         self.view = view
-        view.password_input.setEchoMode(QLineEdit.Password)
-        view.login_btn.clicked.connect(self.se_connecter)
         self.creation = CreationPage()
-        view.register_btn.clicked.connect(self.ouvrir_inscription)
-        self.creation.back_btn.clicked.connect(self.retour_connexion)
+        view.passwordInput.setEchoMode(QLineEdit.Password)
+        view.loginBtn.clicked.connect(self.login)
+        view.registerBtn.clicked.connect(self.openRegistration)
+        self.creation.backBtn.clicked.connect(self.backToLogin)
 
-    def se_connecter(self):
-        login = self.view.login_input.text()
-        mot_de_passe = self.view.password_input.text()
+    def login(self):
+        '''!
+        @brief Vérifie les identifiants et ouvre la gestion des comptes.
+        '''
+        login = self.view.loginInput.text()
+        password = self.view.passwordInput.text()
+        user = UserApi().checkLogin(login, password)
 
-        role = VerificationAccount(login, mot_de_passe)
-
-        if role == "Administrateur":
-            self.gestion = GestionComptesPage()
-            self.gestion.show()
-            self.view.close()
-        elif role:
+        if user is None:
+            QMessageBox.warning(self.view, "Connexion", "Identifiant ou mot de passe incorrect.")
+        elif not user.isAdmin():
             QMessageBox.warning(self.view, "Connexion", "Page réservée aux administrateurs.")
         else:
-            QMessageBox.warning(self.view, "Connexion", "Identifiant ou mot de passe incorrect.")
-    
-    def ouvrir_inscription(self):
+            self.management = AccountManagementPage()
+            self.management.ctrl = AccountManagementController(self.management, (login, password))
+            self.management.show()
+            self.view.close()
+
+    def openRegistration(self):
+        '''!
+        @brief Affiche la page d'inscription.
+        '''
         self.view.hide()
         self.creation.show()
 
-    def retour_connexion(self):
+    def backToLogin(self):
+        '''!
+        @brief Revient à la page de connexion.
+        '''
         self.creation.hide()
         self.view.show()

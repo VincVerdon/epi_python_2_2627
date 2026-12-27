@@ -1,3 +1,8 @@
+'''!
+@file AccountConnectionView.py
+@brief Vue de connexion.
+'''
+
 import sys
 import os
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -11,7 +16,13 @@ from PyQt5.QtWidgets import (QApplication, QFrame, QGraphicsDropShadowEffect,
 
 
 class LoginPage(QWidget):
+    '''!
+    @brief Page de connexion.
+    '''
     def __init__(self):
+        '''!
+        @brief Construit la page.
+        '''
         super().__init__()
         self.setWindowTitle("Connexion")
         self.resize(1280, 720)
@@ -24,41 +35,41 @@ class LoginPage(QWidget):
         card = QFrame()
         card.setObjectName("card")
         card.setFixedWidth(470)
-        ombre = QGraphicsDropShadowEffect(card)
-        ombre.setBlurRadius(40)
-        ombre.setOffset(0, 8)
-        ombre.setColor(QColor(15, 47, 94, 45))
-        card.setGraphicsEffect(ombre)
+        shadow = QGraphicsDropShadowEffect(card)
+        shadow.setBlurRadius(40)
+        shadow.setOffset(0, 8)
+        shadow.setColor(QColor(15, 47, 94, 45))
+        card.setGraphicsEffect(shadow)
 
         lay = QVBoxLayout(card)
         lay.setContentsMargins(38, 36, 38, 32)
 
-        titre = QLabel("Connexion")
-        titre.setObjectName("titre")
-        titre.setAlignment(Qt.AlignCenter)
-        lay.addWidget(titre)
+        title = QLabel("Connexion")
+        title.setObjectName("titre")
+        title.setAlignment(Qt.AlignCenter)
+        lay.addWidget(title)
         lay.addSpacing(20)
 
-        self.login_input = QLineEdit()
-        self.login_input.setPlaceholderText("Identifiant")
-        lay.addWidget(self.login_input)
+        self.loginInput = QLineEdit()
+        self.loginInput.setPlaceholderText("Identifiant")
+        lay.addWidget(self.loginInput)
         lay.addSpacing(14)
 
-        self.password_input = QLineEdit()
-        self.password_input.setPlaceholderText("Mot de passe")
-        lay.addWidget(self.password_input)
+        self.passwordInput = QLineEdit()
+        self.passwordInput.setPlaceholderText("Mot de passe")
+        lay.addWidget(self.passwordInput)
         lay.addSpacing(22)
 
-        self.login_btn = QPushButton("Se connecter")
-        self.login_btn.setObjectName("loginBtn")
-        self.login_btn.setCursor(Qt.PointingHandCursor)
-        lay.addWidget(self.login_btn)
+        self.loginBtn = QPushButton("Se connecter")
+        self.loginBtn.setObjectName("loginBtn")
+        self.loginBtn.setCursor(Qt.PointingHandCursor)
+        lay.addWidget(self.loginBtn)
         lay.addSpacing(18)
 
-        self.register_btn = QPushButton("Créer un compte")
-        self.register_btn.setObjectName("registerBtn")
-        self.register_btn.setCursor(Qt.PointingHandCursor)
-        lay.addWidget(self.register_btn, alignment=Qt.AlignCenter)
+        self.registerBtn = QPushButton("Créer un compte")
+        self.registerBtn.setObjectName("registerBtn")
+        self.registerBtn.setCursor(Qt.PointingHandCursor)
+        lay.addWidget(self.registerBtn, alignment=Qt.AlignCenter)
 
         root.addWidget(card, 1, Qt.AlignCenter)
 
@@ -75,6 +86,10 @@ class LoginPage(QWidget):
         """)
 
     def paintEvent(self, event):
+        '''!
+        @brief Dessine l'image de fond.
+        @param event Événement Qt.
+        '''
         img = self.bg.scaled(self.size(), Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
         QPainter(self).drawPixmap((self.width() - img.width()) // 2,
                                   (self.height() - img.height()) // 2, img)

@@ -1,3 +1,8 @@
+'''!
+@file AccountManagementView.py
+@brief Vue de gestion des comptes.
+'''
+
 import sys
 
 from PyQt5.QtCore import Qt, pyqtSignal
@@ -7,13 +12,18 @@ from PyQt5.QtWidgets import (QApplication, QFrame, QHBoxLayout, QHeaderView,
                              QTableWidgetItem, QVBoxLayout, QWidget)
 
 from view.AccountCreationView import CreationPage
-from controller.AccountManagementCtrl import AccountManagementController
 
 
-class GestionComptesPage(QWidget):
-    suppression_demandee = pyqtSignal(int)
+class AccountManagementPage(QWidget):
+    '''!
+    @brief Page de gestion des comptes.
+    '''
+    deleteRequested = pyqtSignal(int)
 
     def __init__(self):
+        '''!
+        @brief Construit la page.
+        '''
         super().__init__()
         self.setWindowTitle("Gestion des comptes")
         self.resize(1280, 720)
@@ -26,37 +36,37 @@ class GestionComptesPage(QWidget):
         menu = QFrame()
         menu.setObjectName("menu")
         menu.setFixedWidth(240)
-        menu_lay = QVBoxLayout(menu)
-        menu_lay.setContentsMargins(12, 30, 12, 12)
-        titre_menu = QLabel("Gestion EPI")
-        titre_menu.setObjectName("titreMenu")
-        menu_lay.addWidget(titre_menu)
-        menu_lay.addSpacing(40)
-        for texte in ("Matériels /\nFiches de vie", "Contrôles\npériodiques",
+        menu_layout = QVBoxLayout(menu)
+        menu_layout.setContentsMargins(12, 30, 12, 12)
+        menu_title = QLabel("Gestion EPI")
+        menu_title.setObjectName("titreMenu")
+        menu_layout.addWidget(menu_title)
+        menu_layout.addSpacing(40)
+        for text in ("Matériels /\nFiches de vie", "Contrôles\npériodiques",
                       "Recherche de\nmatériel", "Fabricants", "Gestion des\ncomptes"):
-            btn = QPushButton(texte)
-            btn.setObjectName("navActif" if texte.startswith("Gestion") else "nav")
-            menu_lay.addWidget(btn)
-        menu_lay.addStretch(1)
+            btn = QPushButton(text)
+            btn.setObjectName("navActif" if text.startswith("Gestion") else "nav")
+            menu_layout.addWidget(btn)
+        menu_layout.addStretch(1)
         root.addWidget(menu)
 
-        contenu = QVBoxLayout()
-        contenu.setContentsMargins(40, 40, 40, 40)
-        haut = QHBoxLayout()
-        titre = QLabel("Gestion des comptes")
-        titre.setObjectName("titre")
-        self.create_btn = QPushButton("Créer un compte")
-        self.create_btn.setObjectName("createBtn")
-        haut.addWidget(titre)
-        haut.addStretch(1)
-        haut.addWidget(self.create_btn)
-        contenu.addLayout(haut)
-        contenu.addSpacing(30)
+        content = QVBoxLayout()
+        content.setContentsMargins(40, 40, 40, 40)
+        header = QHBoxLayout()
+        title = QLabel("Gestion des comptes")
+        title.setObjectName("titre")
+        self.createBtn = QPushButton("Créer un compte")
+        self.createBtn.setObjectName("createBtn")
+        header.addWidget(title)
+        header.addStretch(1)
+        header.addWidget(self.createBtn)
+        content.addLayout(header)
+        content.addSpacing(30)
 
         card = QFrame()
         card.setObjectName("card")
-        card_lay = QVBoxLayout(card)
-        card_lay.setContentsMargins(0, 0, 0, 0)
+        card_layout = QVBoxLayout(card)
+        card_layout.setContentsMargins(0, 0, 0, 0)
         self.table = QTableWidget(0, 5)
         self.table.setHorizontalHeaderLabels(["Prénom", "Nom", "Identifiant", "Rôle", "Actions"])
         self.table.verticalHeader().hide()
@@ -66,25 +76,24 @@ class GestionComptesPage(QWidget):
         self.table.setSelectionMode(QTableWidget.NoSelection)
         self.table.setEditTriggers(QTableWidget.NoEditTriggers)
         self.table.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        card_lay.addWidget(self.table)
+        card_layout.addWidget(self.table)
 
-        bas = QHBoxLayout()
-        bas.setContentsMargins(22, 14, 22, 14)
-        bas.addStretch(1)
-        for texte in ("<", "1", ">"):
-            page = QPushButton(texte)
-            page.setObjectName("pageActive" if texte == "1" else "page")
+        footer = QHBoxLayout()
+        footer.setContentsMargins(22, 14, 22, 14)
+        footer.addStretch(1)
+        for text in ("<", "1", ">"):
+            page = QPushButton(text)
+            page.setObjectName("pageActive" if text == "1" else "page")
             page.setFixedSize(34, 34)
-            bas.addWidget(page)
-        card_lay.addLayout(bas)
-        contenu.addWidget(card)
-        contenu.addStretch(1)
-        root.addLayout(contenu, 1)
+            footer.addWidget(page)
+        card_layout.addLayout(footer)
+        content.addWidget(card)
+        content.addStretch(1)
+        root.addLayout(content, 1)
 
-        # page de création de compte
         self.creation = CreationPage()
-        self.create_btn.clicked.connect(self.ouvrir_creation)
-        self.creation.back_btn.clicked.connect(self.retour)
+        self.createBtn.clicked.connect(self.openCreation)
+        self.creation.backBtn.clicked.connect(self.goBack)
 
         self.setStyleSheet("""
             QFrame#menu { background: #0B2A55; }
@@ -110,19 +119,29 @@ class GestionComptesPage(QWidget):
                                                        background: white; color: #5B6678; font-weight: bold; }
             QPushButton#pageActive { background: #0F2F5E; color: white; border: none; }
         """)
-        self.ctrl = AccountManagementController(self)
 
-    def ouvrir_creation(self):
+    def openCreation(self):
+        '''!
+        @brief Ouvre la page d'inscription.
+        '''
         self.creation.setGeometry(self.geometry())
         self.hide()
         self.creation.show()
 
-    def retour(self):
+    def goBack(self):
+        '''!
+        @brief Revient à la liste.
+        '''
         self.setGeometry(self.creation.geometry())
         self.creation.hide()
         self.show()
 
-    def cellule(self, widget):
+    def buildCell(self, widget):
+        '''!
+        @brief Place un widget dans une cellule.
+        @param widget Widget.
+        @return Cellule.
+        '''
         cell = QWidget()
         lay = QHBoxLayout(cell)
         lay.setContentsMargins(10, 0, 10, 0)
@@ -130,25 +149,32 @@ class GestionComptesPage(QWidget):
         lay.addStretch(1)
         return cell
 
-    def afficher_comptes(self, comptes):
-        # comptes : liste de tuples (id, prenom, nom, identifiant, role)
-        self.table.setRowCount(len(comptes))
-        self.table.setFixedHeight(62 + 56 * len(comptes))
-        for ligne, (id_compte, prenom, nom, login, role) in enumerate(comptes):
-            for col, texte in enumerate((prenom, nom, login)):
-                self.table.setItem(ligne, col, QTableWidgetItem(texte))
+    def showAccounts(self, accounts):
+        '''!
+        @brief Remplit le tableau.
+        @param accounts Tuples (id, prénom, nom, identifiant, rôle).
+        '''
+        self.table.setRowCount(len(accounts))
+        self.table.setFixedHeight(62 + 56 * len(accounts))
+        for row, (account_id, first_name, last_name, login, role) in enumerate(accounts):
+            for col, text in enumerate((first_name, last_name, login)):
+                self.table.setItem(row, col, QTableWidgetItem(text))
             badge = QLabel(role)
             badge.setObjectName("badgeAdmin" if role == "Administrateur" else "badgeUser")
             badge.setFixedHeight(28)
-            self.table.setCellWidget(ligne, 3, self.cellule(badge))
-            supprimer = QPushButton("🗑")
-            supprimer.setObjectName("supprimer")
-            supprimer.setFixedSize(36, 36)
-            supprimer.clicked.connect(lambda _, i=id_compte: self.suppression_demandee.emit(i))
-            self.table.setCellWidget(ligne, 4, self.cellule(supprimer))
-            self.table.setRowHeight(ligne, 56)
+            self.table.setCellWidget(row, 3, self.buildCell(badge))
+            delete_btn = QPushButton("🗑")
+            delete_btn.setObjectName("supprimer")
+            delete_btn.setFixedSize(36, 36)
+            delete_btn.clicked.connect(lambda _, i=account_id: self.deleteRequested.emit(i))
+            self.table.setCellWidget(row, 4, self.buildCell(delete_btn))
+            self.table.setRowHeight(row, 56)
 
     def paintEvent(self, event):
+        '''!
+        @brief Dessine l'image de fond.
+        @param event Événement Qt.
+        '''
         img = self.bg.scaled(self.size(), Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
         QPainter(self).drawPixmap((self.width() - img.width()) // 2,
                                   (self.height() - img.height()) // 2, img)
@@ -156,6 +182,6 @@ class GestionComptesPage(QWidget):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    page = GestionComptesPage()
+    page = AccountManagementPage()
     page.show()
     sys.exit(app.exec_())

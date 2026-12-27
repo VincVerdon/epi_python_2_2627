@@ -1,3 +1,8 @@
+'''!
+@file AccountCreationView.py
+@brief Vue d'inscription.
+'''
+
 import sys
 
 from PyQt5.QtCore import Qt
@@ -9,7 +14,13 @@ from controller.AccountCreationCtrl import AccountCreationController
 
 
 class CreationPage(QWidget):
+    '''!
+    @brief Page d'inscription.
+    '''
     def __init__(self):
+        '''!
+        @brief Construit la page.
+        '''
         super().__init__()
         self.setWindowTitle("Créer un compte")
         self.resize(1280, 720)
@@ -22,37 +33,37 @@ class CreationPage(QWidget):
         card = QFrame()
         card.setObjectName("card")
         card.setFixedWidth(470)
-        ombre = QGraphicsDropShadowEffect(card)
-        ombre.setBlurRadius(40)
-        ombre.setOffset(0, 8)
-        ombre.setColor(QColor(15, 47, 94, 45))
-        card.setGraphicsEffect(ombre)
+        shadow = QGraphicsDropShadowEffect(card)
+        shadow.setBlurRadius(40)
+        shadow.setOffset(0, 8)
+        shadow.setColor(QColor(15, 47, 94, 45))
+        card.setGraphicsEffect(shadow)
 
         lay = QVBoxLayout(card)
         lay.setContentsMargins(38, 36, 38, 32)
 
-        titre = QLabel("Créer un compte")
-        titre.setObjectName("titre")
-        titre.setAlignment(Qt.AlignCenter)
-        lay.addWidget(titre)
+        title = QLabel("Créer un compte")
+        title.setObjectName("titre")
+        title.setAlignment(Qt.AlignCenter)
+        lay.addWidget(title)
         lay.addSpacing(16)
 
-        self.prenom_input = self.champ(lay, "Prénom", "Votre prénom")
-        self.nom_input = self.champ(lay, "Nom", "Votre nom")
-        self.login_input = self.champ(lay, "Identifiant", "Choisissez un identifiant")
-        self.password_input = self.champ(lay, "Mot de passe", "Choisissez un mot de passe")
+        self.firstNameInput = self.addField(lay, "Prénom", "Votre prénom")
+        self.lastNameInput = self.addField(lay, "Nom", "Votre nom")
+        self.loginInput = self.addField(lay, "Identifiant", "Choisissez un identifiant")
+        self.passwordInput = self.addField(lay, "Mot de passe", "Choisissez un mot de passe")
         lay.addSpacing(10)
 
-        self.create_btn = QPushButton("Créer mon compte")
-        self.create_btn.setObjectName("createBtn")
-        self.create_btn.setCursor(Qt.PointingHandCursor)
-        lay.addWidget(self.create_btn)
+        self.createBtn = QPushButton("Créer mon compte")
+        self.createBtn.setObjectName("createBtn")
+        self.createBtn.setCursor(Qt.PointingHandCursor)
+        lay.addWidget(self.createBtn)
         lay.addSpacing(14)
 
-        self.back_btn = QPushButton("Retour à la connexion")
-        self.back_btn.setObjectName("backBtn")
-        self.back_btn.setCursor(Qt.PointingHandCursor)
-        lay.addWidget(self.back_btn, alignment=Qt.AlignCenter)
+        self.backBtn = QPushButton("Retour à la connexion")
+        self.backBtn.setObjectName("backBtn")
+        self.backBtn.setCursor(Qt.PointingHandCursor)
+        lay.addWidget(self.backBtn, alignment=Qt.AlignCenter)
 
         root.addWidget(card, 1, Qt.AlignCenter)
 
@@ -70,17 +81,28 @@ class CreationPage(QWidget):
         """)
         self.ctrl = AccountCreationController(self)
 
-    def champ(self, lay, texte, placeholder):
-        label = QLabel(texte)
+    def addField(self, lay, text, placeholder):
+        '''!
+        @brief Ajoute un champ avec son libellé.
+        @param lay Mise en page.
+        @param text Libellé.
+        @param placeholder Texte indicatif.
+        @return Zone de saisie.
+        '''
+        label = QLabel(text)
         label.setObjectName("label")
-        champ = QLineEdit()
-        champ.setPlaceholderText(placeholder)
+        field = QLineEdit()
+        field.setPlaceholderText(placeholder)
         lay.addWidget(label)
-        lay.addWidget(champ)
+        lay.addWidget(field)
         lay.addSpacing(8)
-        return champ
+        return field
 
     def paintEvent(self, event):
+        '''!
+        @brief Dessine l'image de fond.
+        @param event Événement Qt.
+        '''
         img = self.bg.scaled(self.size(), Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
         QPainter(self).drawPixmap((self.width() - img.width()) // 2,
                                   (self.height() - img.height()) // 2, img)
